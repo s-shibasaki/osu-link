@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>osu! で譜面を開く</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:32rem;margin:3rem auto;padding:0 1rem;line-height:1.6}
+a.btn{display:inline-block;padding:.7rem 1.2rem;background:#ff66aa;color:#fff;border-radius:.5rem;text-decoration:none}
+code{background:#eee;padding:.1rem .3rem;border-radius:.2rem}
+</style>
+</head>
+<body>
+<h1>osu! で譜面を開く</h1>
+<p id="msg">リンクを確認しています…</p>
+<p id="actions"></p>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search);
+  var b = p.get("b"), s = p.get("s");
+  var msg = document.getElementById("msg");
+  var actions = document.getElementById("actions");
+  var scheme = null, web = null;
+  if (b && /^[0-9]{1,10}$/.test(b)) {
+    scheme = "osu://b/" + b; web = "https://osu.ppy.sh/beatmaps/" + b;
+  } else if (s && /^[0-9]{1,10}$/.test(s)) {
+    scheme = "osu://s/" + s; web = "https://osu.ppy.sh/beatmapsets/" + s;
+  }
+  if (!scheme) { msg.textContent = "譜面IDが指定されていません。例: ?b=2347579"; return; }
+  msg.textContent = "osu! を開いています。開かない場合は下のボタンを押してください。";
+  var a1 = document.createElement("a"); a1.className = "btn"; a1.href = scheme; a1.textContent = "osu! で開く";
+  var a2 = document.createElement("a"); a2.href = web; a2.textContent = "ブラウザで譜面ページを見る";
+  actions.appendChild(a1); actions.appendChild(document.createTextNode(" ")); actions.appendChild(document.createElement("br"));
+  actions.appendChild(document.createElement("br")); actions.appendChild(a2);
+  setTimeout(function () { location.href = scheme; }, 300);
+})();
+</script>
+</body>
+</html>
